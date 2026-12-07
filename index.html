@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DEPT.AI | Procurement Operations</title>
+  <link rel="stylesheet" href="Style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">D</div>
+      <div>
+        <h2>DEPT.AI</h2>
+        <span>PROCUREMENT OS</span>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-btn" data-page="requests">▤ Requests</button>
+      <button class="nav-btn" data-page="vendors">♧ Vendors</button>
+      <button class="nav-btn" data-page="approvals">✓ Approvals</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="status-dot"></div>
+      <div>
+        <strong>System operational</strong>
+        <small>Local automation active</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">PROCUREMENT INTELLIGENCE</div>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="top-actions">
+        <span class="live-status">● SYSTEM LIVE</span>
+        <div class="avatar">AI</div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="dashboard">
+
+      <div class="welcome">
+        <div>
+          <span class="welcome-tag">AUTONOMOUS OPERATIONS</span>
+          <h2>Procurement, <span>under control.</span></h2>
+          <p>Your procurement operations are being monitored and managed in one place.</p>
+        </div>
+        <button class="primary-btn" data-page="requests">+ New request</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span>Total requests</span>
+          <h2 id="totalCount">0</h2>
+          <small>All procurement requests</small>
+        </div>
+        <div class="stat-card">
+          <span>In progress</span>
+          <h2 id="progressCount">0</h2>
+          <small>Being processed</small>
+        </div>
+        <div class="stat-card">
+          <span>Awaiting approval</span>
+          <h2 id="approvalCount">0</h2>
+          <small>Human decision required</small>
+        </div>
+        <div class="stat-card">
+          <span>Completed</span>
+          <h2 id="completedCount">0</h2>
+          <small>Successfully processed</small>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Recent procurement activity</h3>
+              <p>Latest requests and their status</p>
+            </div>
+            <button class="text-btn" data-page="requests">View all →</button>
+          </div>
+          <div id="recentRequests" class="table-wrap"></div>
+        </div>
+
+        <div class="panel insight-panel">
+          <div class="ai-icon">✦</div>
+          <span class="welcome-tag">AI OPERATIONS</span>
+          <h3>Smart procurement engine</h3>
+          <p>Requests are evaluated against budget, supplier reliability and procurement rules.</p>
+          <div class="insight-line">
+            <span>Supplier matching</span><strong>ACTIVE</strong>
+          </div>
+          <div class="insight-line">
+            <span>Risk detection</span><strong>ACTIVE</strong>
+          </div>
+          <div class="insight-line">
+            <span>Approval routing</span><strong>ACTIVE</strong>
+          </div>
+        </div>
+      </div>
+ <!-- AI ASSISTANT -->
+<div class="panel ai-assistant">
+  <div class="panel-heading">
+    <div>
+      <span class="welcome-tag">✦ DEPT.AI INTELLIGENCE</span>
+      <h3>Procurement AI Assistant</h3>
+      <p>Describe your purchasing requirement in plain language.</p>
+    </div>
+    <div class="ai-icon">✦</div>
+  </div>
+
+  <textarea id="assistantPrompt"
+    placeholder="Example: We need 10 laptops for the engineering team with a budget of ₹500000."
+    rows="3"></textarea>
+
+  <button class="primary-btn" id="analyzeBtn">
+    ✦ Analyze requirement
+  </button>
+
+  <div id="assistantResult" class="assistant-result">
+    Your procurement recommendation will appear here.
+  </div>
+</div>
+
+<!-- PROCUREMENT ANALYTICS -->
+<div class="section-heading analytics-heading">
+  <div>
+    <h2>Procurement intelligence</h2>
+    <p>Live insights calculated from your saved demo requests.</p>
+  </div>
+</div>
+
+<div class="stats-grid analytics-grid">
+  <div class="stat-card">
+    <span>Completed purchase value</span>
+    <h2 id="analyticsSpend">₹0</h2>
+    <small>Total value of completed requests</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Pending approval value</span>
+    <h2 id="analyticsPending">₹0</h2>
+    <small>Value awaiting human decision</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Estimated sourcing advantage</span>
+    <h2 id="analyticsSavings">₹0</h2>
+    <small>Illustrative supplier-factor estimate</small>
+  </div>
+
+  <div class="stat-card">
+    <span>Average supplier reliability</span>
+    <h2 id="analyticsReliability">0%</h2>
+    <small>Across listed suppliers</small>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-heading">
+    <div>
+      <h3>Procurement status overview</h3>
+      <p>Distribution of requests by current status.</p>
+    </div>
+  </div>
+  <div id="analyticsStatus" class="analytics-status"></div>
+</div>
+    </section>
+
+    <!-- REQUESTS -->
+    <section class="page" id="requests">
+      <div class="section-heading">
+        <div>
+          <h2>Procurement requests</h2>
+          <p>Create and manage purchase requests.</p>
+        </div>
+      </div>
+
+      <div class="panel request-panel">
+        <h3>Create new request</h3>
+        <p class="muted">Describe what your department needs.</p>
+
+        <form id="requestForm">
+          <div class="form-grid">
+            <div class="field full">
+              <label>Item or requirement</label>
+              <input id="itemName" placeholder="e.g. 10 laptops for development team" required>
+            </div>
+
+            <div class="field">
+              <label>Category</label>
+              <select id="category">
+                <option>IT Equipment</option>
+                <option>Office Supplies</option>
+                <option>Furniture</option>
+                <option>Services</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Quantity</label>
+              <input id="quantity" type="number" min="1" value="1" required>
+            </div>
+
+            <div class="field">
+              <label>Estimated budget (₹)</label>
+              <input id="budget" type="number" min="1" placeholder="50000" required>
+            </div>
+
+            <div class="field">
+              <label>Department</label>
+              <input id="department" placeholder="e.g. Engineering" required>
+            </div>
+          </div>
+
+          <button class="primary-btn" type="submit">✦ Evaluate & submit request</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h3>All requests</h3>
+            <p>Procurement request register</p>
+          </div>
+        </div>
+        <div id="allRequests" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- VENDORS -->
+    <section class="page" id="vendors">
+      <div class="section-heading">
+        <div>
+          <h2>Supplier network</h2>
+          <p>Approved supplier directory and performance.</p>
+        </div>
+      </div>
+      <div id="vendorList" class="vendor-grid"></div>
+    </section>
+
+    <!-- APPROVALS -->
+    <section class="page" id="approvals">
+      <div class="section-heading">
+        <div>
+          <h2>Approval centre</h2>
+          <p>Review exceptions that require human judgment.</p>
+        </div>
+      </div>
+      <div id="approvalList"></div>
+    </section>
+
+    <footer>
+      <span>DEPT.AI © 2026</span>
+      <span>Autonomous Procurement Operations · Hackathon Prototype</span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
