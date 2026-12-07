@@ -126,3 +126,7 @@ Tagline: One AI. An Entire Department. Zero Manual Chaos.
 ---
 
 DEPT.AI — Making procurement smarter, faster and more organized.
+
+## 🌐 Live Demo
+
+https://workbaset-cyber.github.io/dept-ai-procurement/
